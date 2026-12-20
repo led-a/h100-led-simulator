@@ -25,8 +25,22 @@ function createTypeButtons() {
             setTimeSetting();
         }
         startRenderLoop();
-        const label = "行先なし";
+        // Clear destination-button restrictions when returning to 「種別なし」.
         const destinationButtons = document.querySelectorAll("#destinationButtons button");
+        destinationButtons.forEach(destinationBtn => {
+            destinationBtn.disabled = false;
+        });
+        const cursorLabel = document.getElementById("cursorLabel");
+        const cursorLabel3 = document.getElementById("cursorLabel3");
+        if (cursorLabel) {
+            cursorLabel.textContent = "";
+            cursorLabel.style.display = "none";
+        }
+        if (cursorLabel3) {
+            cursorLabel3.textContent = "";
+            cursorLabel3.style.display = "none";
+        }
+        const label = "行先なし";
         const isSpecialType =
             label === "回送" ||
             label === "試運転" ||
