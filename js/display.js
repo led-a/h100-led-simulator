@@ -1533,7 +1533,34 @@ function drawTypeDestinationScroll(state) {
     ctx.restore();
 }
 
+function stopTypeDestinationScrollForFullScreen() {
+    typeScroll = false;
+    destinationScroll = false;
+
+    stopTypeScroll("ja");
+    stopTypeScroll("en");
+    stopDestinationScroll("ja");
+    stopDestinationScroll("en");
+}
+
+function hasFullScreenTypeOrDestination() {
+    const typeData = typeId != null ? getItem("type", typeId) : null;
+    const destinationData = destinationId != null
+        ? getItem("destination", destinationId)
+        : null;
+
+    return Boolean(
+        (typeData && isTypeFullScreen(typeData)) ||
+        (destinationData && isDestinationFullScreen(destinationData))
+    );
+}
+
 function startTypeScroll(lang) {
+    if (hasFullScreenTypeOrDestination()) {
+        stopTypeDestinationScrollForFullScreen();
+        return;
+    }
+
     const state = lang === "ja"
         ? typeJaScrollState
         : typeEnScrollState;
@@ -1595,6 +1622,11 @@ function startTypeScroll(lang) {
 let typeDestinationId = null;
 
 function startDestinationScroll(lang) {
+    if (hasFullScreenTypeOrDestination()) {
+        stopTypeDestinationScrollForFullScreen();
+        return;
+    }
+
     const state = lang === "ja"
         ? destinationJaScrollState
         : destinationEnScrollState;
