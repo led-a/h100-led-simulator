@@ -933,6 +933,11 @@ function createDestinationButtons() {
                     }
                     startRenderLoop();
                 });
+                console.log(label);
+                if (label?.trim() === "札幌") {
+                    btn.disabled = true;
+                    console.log("札幌をdisabledにしました", btn.disabled);
+                }
             groupContainer.appendChild(btn);
             });
         });
