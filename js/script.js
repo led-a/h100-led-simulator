@@ -1357,13 +1357,13 @@ carNumberButtons.addEventListener("mousemove", (event) => {
 });
 typeButtons.addEventListener("mousemove", (event) => {
     if (event.target.tagName !== "BUTTON" || !event.target.disabled) {
-        cursorLabel2.style.display = "none";
+        cursorLabel.style.display = "none";
         return;
     }
 
-    cursorLabel2.style.display = "block";
-    cursorLabel2.style.left = `${event.clientX + 12}px`;
-    cursorLabel2.style.top = `${event.clientY - 30}px`;
+    cursorLabel.style.display = "block";
+    cursorLabel.style.left = `${event.clientX + 12}px`;
+    cursorLabel.style.top = `${event.clientY - 30}px`;
 });
 
 function hideCursorLabels() {
