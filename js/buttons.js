@@ -40,35 +40,24 @@ function createTypeButtons() {
             cursorLabel3.textContent = "";
             cursorLabel3.style.display = "none";
         }
-        const label = "行先なし";
-        const isSpecialType =
-            label === "回送" ||
-            label === "試運転" ||
-            label === "臨時" ||
-            label === "快速" ||
-            label === "JR";
-        const previousDestinationButton = previousDestinationId === null
-            ? null
-            : [...destinationButtons].find(destinationBtn =>
-                destinationBtn.dataset.destinationId === previousDestinationId
+        const subSelectedDestination = document.querySelector("#destinationButtons button.sub_selected");
+        const restoreDestinationId = previousDestinationId;
+        if (subSelectedDestination) subSelectedDestination.classList.remove("sub_selected");
+        if (restoreDestinationId != null) {
+            const restoreButton = [...destinationButtons].find(button =>
+                button.dataset.destinationId === String(restoreDestinationId)
             );
-        if (
-            !isSpecialType &&
-            previousDestinationId !== null &&
-            destinationId === null &&
-            previousDestinationButton &&
-            !previousDestinationButton.disabled
-        ) {
-            destinationId = previousDestinationId;
-            const destinationName = getName("destination", destinationId);
-            previousDestinationButton.classList.add("selected");
-            previousDestinationButton.classList.remove("sub_selected");
-            const destinationLabel = document.getElementById("destination");
-            destinationLabel.textContent = "行先:" + destinationName;
-            previousDestinationId = null;
-            render();
-            startRenderLoop();
+            if (restoreButton) {
+                destinationId = restoreDestinationId;
+                restoreButton.classList.remove("sub_selected");
+                restoreButton.classList.add("selected");
+                const destinationLabel = document.getElementById("destination");
+                if (destinationLabel) destinationLabel.textContent = "行先:" + getName("destination", destinationId);
+                previousDestinationId = null;
+            }
         }
+        render();
+        startRenderLoop();
     });
     container.appendChild(normalBtn);
     if (config.typeDistinction) {
