@@ -516,32 +516,45 @@ async function startVehicle() {
             }
             } else {
             if (config.hasDestinationScroll) {
-                const destinationData = getItem("destination", destinationId);
+                const destinationData =
+                    destinationId != null
+                        ? getItem("destination", destinationId)
+                        : null;
                 const nullDestination = getItem("destination", "null_destination");
-                let view;
-                if (isDestinationFullScreen(destinationData)) {
-                    view = "full";
-                } else {
-                    view = "normal";
-                }
 
-                const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
-                const destinationEnWidth = destinationData.view?.[view]?.en?.width;
-                const nullDestinationJaWidth = nullDestination.view?.[view]?.ja?.width;
-                const nullDestinationEnWidth = nullDestination.view?.[view]?.en?.width ?? nullDestination.view?.[view]?.ja?.width;
-
-                destinationScroll = destinationJaWidth !== nullDestinationJaWidth || destinationEnWidth !== nullDestinationEnWidth;
-
-                if (destinationJaWidth !== nullDestinationJaWidth) {
-                    startDestinationScroll("ja");
-                } else {
+                // 行先なし（destinationId === null）の場合はスクロール対象にしない。
+                // 該当データが取得できない場合も、前回のスクロール状態を必ず解除する。
+                if (!destinationData || !destinationData.view || !nullDestination?.view) {
+                    destinationScroll = false;
                     stopDestinationScroll("ja");
-                }
-
-                if (destinationEnWidth !== nullDestinationEnWidth) {
-                    startDestinationScroll("en");
-                } else {
                     stopDestinationScroll("en");
+                } else {
+                    const view = isDestinationFullScreen(destinationData)
+                        ? "full"
+                        : "normal";
+
+                    const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
+                    const destinationEnWidth = destinationData.view?.[view]?.en?.width;
+                    const nullDestinationJaWidth = nullDestination.view?.[view]?.ja?.width;
+                    const nullDestinationEnWidth =
+                        nullDestination.view?.[view]?.en?.width ??
+                        nullDestination.view?.[view]?.ja?.width;
+
+                    destinationScroll =
+                        destinationJaWidth !== nullDestinationJaWidth ||
+                        destinationEnWidth !== nullDestinationEnWidth;
+
+                    if (destinationJaWidth !== nullDestinationJaWidth) {
+                        startDestinationScroll("ja");
+                    } else {
+                        stopDestinationScroll("ja");
+                    }
+
+                    if (destinationEnWidth !== nullDestinationEnWidth) {
+                        startDestinationScroll("en");
+                    } else {
+                        stopDestinationScroll("en");
+                    }
                 }
             }
 
