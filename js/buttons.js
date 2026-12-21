@@ -25,7 +25,6 @@ function createTypeButtons() {
             setTimeSetting();
         }
         startRenderLoop();
-        // Clear destination-button restrictions when returning to 「種別なし」.
         const destinationButtons = document.querySelectorAll("#destinationButtons button");
         destinationButtons.forEach(destinationBtn => {
             destinationBtn.disabled = false;
@@ -86,7 +85,17 @@ function createTypeButtons() {
             stopDestinationScroll("ja");
             stopDestinationScroll("en");
         }
-
+        const destinationBtn = document.querySelectorAll("#destinationButtons button");
+        const destinationName = destinationBtn.textContent.trim();
+        const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
+        destinationBtn.disabled = isSpecialDestination;
+        if (isSpecialDestination) {
+            setButtonDisabled(
+                destinationBtn,
+                isSpecialDestination,
+                `「${destinationName}」の表示データはありません。`
+            );
+        }
         render();
         startRenderLoop();
     });
@@ -357,12 +366,15 @@ function createTypeButtons() {
                     label === "特急しおさい" ||
                     label === "特急しおさい（総武本線経由）";
                 destinationButtons.forEach(destinationBtn => {
-                    const isOfuna = destinationBtn.textContent.trim() === "横浜・大船";
-                    const isOdawara = destinationBtn.textContent.trim() === "小田原";
-                    const isNoDestination = destinationBtn.textContent.trim() === "行先なし";
+                    const destinationName = destinationBtn.textContent.trim();
+                    const isOfuna = destinationName === "横浜・大船";
+                    const isOdawara = destinationName === "小田原";
+                    const isNoDestination = destinationName === "行先なし";
+                    const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
 
                     destinationBtn.disabled =
-                        !isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai));
+                        isSpecialDestination ||
+                        (!isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai)));
                     const cursorLabel = document.getElementById ("cursorLabel");
                     const cursorLabel3 = document.getElementById ("cursorLabel3");
                     if ((isOfuna || isOdawara) && isShiosai) {
@@ -372,7 +384,17 @@ function createTypeButtons() {
                             cursorLabel3.textContent = "「特急しおさい小田原行き」は表示できません。"
                         }
                     } else if (isSpecialType) {
-                        cursorLabel.textContent = `「${label}」では行先を表示しません。`
+                        setButtonDisabled(
+                            destinationBtn,
+                            isSpecialType,
+                            `「${label}」では行先を表示しません。`
+                        );
+                    } else if (isSpecialDestination) {
+                        setButtonDisabled(
+                            destinationBtn,
+                            isSpecialDestination,
+                            `「${destinationName}」の表示データはありません。`
+                        );
                     }
                 });
                 carNumberButtons.forEach(carNumberBtn => {
@@ -710,6 +732,7 @@ function createDestinationButtons() {
                 group.items.forEach(dest => {
                     const btn = document.createElement("button");
                     btn.dataset.destinationId = dest.id;
+                    btn.dataset.cursorLabel = "cursorLabel";
                     if (dest.id === destinationId) {
                         btn.classList.add("selected");
                     }
@@ -933,11 +956,6 @@ function createDestinationButtons() {
                     }
                     startRenderLoop();
                 });
-                console.log(label);
-                if (label?.trim() === "札幌") {
-                    btn.disabled = true;
-                    console.log("札幌をdisabledにしました", btn.disabled);
-                }
             groupContainer.appendChild(btn);
             });
         });
@@ -1859,12 +1877,15 @@ function setupVehicleUI() {
         label === "特急しおさい" ||
         label === "特急しおさい（総武本線経由）";
     destinationButtons.forEach(destinationBtn => {
-        const isOfuna = destinationBtn.textContent.trim() === "横浜・大船";
-        const isOdawara = destinationBtn.textContent.trim() === "小田原";
-        const isNoDestination = destinationBtn.textContent.trim() === "行先なし";
+        const destinationName = destinationBtn.textContent.trim();
+        const isOfuna = destinationName === "横浜・大船";
+        const isOdawara = destinationName === "小田原";
+        const isNoDestination = destinationName === "行先なし";
+        const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
 
         destinationBtn.disabled =
-            !isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai));
+            isSpecialDestination ||
+            (!isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai)));
         const cursorLabel = document.getElementById("cursorLabel");
         const cursorLabel3 = document.getElementById("cursorLabel3");
         if ((isOfuna || isOdawara) && isShiosai) {
@@ -1874,7 +1895,17 @@ function setupVehicleUI() {
                 cursorLabel3.textContent = "「特急しおさい小田原行き」は表示できません。"
             }
         } else if (isSpecialType) {
-            cursorLabel.textContent = `「${label}」では行先を表示しません。`
+            setButtonDisabled(
+                destinationBtn,
+                isSpecialType,
+                `「${label}」では行先を表示しません。`
+            );
+        } else if (isSpecialDestination) {
+            setButtonDisabled(
+                destinationBtn,
+                isSpecialDestination,
+                `「${destinationName}」の表示データはありません。`
+            );
         }
     });
     carNumberButtons.forEach(carNumberBtn => {

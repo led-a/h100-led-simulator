@@ -1361,7 +1361,6 @@ function hideCursorLabels() {
     cursorLabel3.style.display = "none";
 }
 
-// 画面のほかの場所をタップ・クリックしたらツールチップを閉じる
 document.addEventListener("pointerdown", hideCursorLabels, true);
 
 destinationButtons.addEventListener("mouseleave", () => {
@@ -1371,3 +1370,15 @@ destinationButtons.addEventListener("mouseleave", () => {
 carNumberButtons.addEventListener("mouseleave", () => {
     cursorLabel2.style.display = "none";
 });
+
+function setButtonDisabled(btn, disabled, message = "") {
+    const cursorLabel = document.getElementById("cursorLabel");
+
+    btn.addEventListener("mouseenter", () => {
+        cursorLabel.textContent = disabled ? message : "";
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        cursorLabel.textContent = "";
+    });
+}
