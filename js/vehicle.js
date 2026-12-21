@@ -382,22 +382,39 @@ async function startVehicle() {
 
         if (config.hasType) {
             const typeCategory = getCategory("type");
+
+            // 実際に使用する表示モードの日本語データが null の種別は除外する。
+            const isTypeDataAvailable = item => {
+                const view = isTypeFullScreen(item) ? "full" : "normal";
+                return item.view?.[view]?.ja?.data != null;
+            };
+
+            const eligibleGroups = (typeCategory.groups || [])
+                .map(group => ({
+                    ...group,
+                    items: group.items.filter(isTypeDataAvailable)
+                }))
+                .filter(group => group.items.length > 0);
+
+            const eligibleItems = (typeCategory.items || [])
+                .filter(isTypeDataAvailable);
+
             do {
                 if (config.typeDistinction) {
-                    const randomIndexGroups = Math.floor(Math.random() * typeCategory.groups.length);
-                    const groups = typeCategory.groups[randomIndexGroups];
+                    const randomIndexGroups = Math.floor(Math.random() * eligibleGroups.length);
+                    const groups = eligibleGroups[randomIndexGroups];
                     const randomIndexItems = Math.floor(Math.random() * groups.items.length);
                     typeId = groups.items[randomIndexItems].id;
                 } else {
-                    const randomIndex = Math.floor(Math.random() * typeCategory.items.length);
-                    typeId = typeCategory.items[randomIndex].id;
+                    const randomIndex = Math.floor(Math.random() * eligibleItems.length);
+                    typeId = eligibleItems[randomIndex].id;
                 }
             } while (
                 typeId === "null_type" &&
                 (
                     config.typeDistinction
-                        ? typeCategory.groups.some(group => group.items.some(item => item.id !== "null_type"))
-                        : typeCategory.items.some(item => item.id !== "null_type")
+                        ? eligibleGroups.some(group => group.items.some(item => item.id !== "null_type"))
+                        : eligibleItems.some(item => item.id !== "null_type")
                 )
             );
 
@@ -437,7 +454,6 @@ async function startVehicle() {
                     stopTypeScroll("en");
                 }
             }
-
 
             const typeLabel = document.getElementById("type");
             if (typeId != null) {
