@@ -785,14 +785,14 @@ function createDestinationButtons() {
             }
             const header = document.createElement("div");
             header.className = "groupHeader";
-            header.textContent = "▸  " + group.name;
+            header.textContent = "▸  " + group.name + "の行先一覧を開く";
             const groupContainer = document.createElement("div");
             groupContainer.className = "groupButtons";
             groupContainer.hidden = true;
             header.addEventListener("click", () => {
                 groupContainer.hidden = !groupContainer.hidden;
                 header.textContent =
-                    (groupContainer.hidden ? "▸  " : "▾  ") + group.name;
+                    (groupContainer.hidden ? "▸  " : "▾  ") + group.name + (groupContainer.hidden ? "の行先一覧を開く" : "の行先一覧を閉じる");
             });
             container.appendChild(header);
             container.appendChild(groupContainer);

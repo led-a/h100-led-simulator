@@ -1,7 +1,8 @@
 {
     "name": "H100形",
 
-    "explanation": "a",
+    "hasExplanation": true,
+    "explanation": "H100形の側面行先表示器の表示を再現しました。種別と行先をそれぞれ別々に設定することができます。",
 
     "hasType": true,
     "hasDestination": true,
@@ -55,7 +56,7 @@
     "next_normal": false,
     "nextPosition": 16,
 
-    "hasReferenceSite": true,
+    "hasReferenceSite": false,
 
     "ledShape": "circle"
 }

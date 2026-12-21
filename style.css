@@ -559,7 +559,7 @@ button:not(:disabled):active, button:not(:disabled).tap {
     margin-top: 15px;
     margin-bottom: 0px;
     background: #fff;
-    display: flex;
+    display: grid;
     flex-wrap: wrap;
     gap: 8px;
     max-height: 240px;
