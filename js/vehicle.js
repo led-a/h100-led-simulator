@@ -438,15 +438,6 @@ async function startVehicle() {
                 }
             }
 
-            if (config.hasDestinationScroll && destinationId != null) {
-                const destinationData = getItem("destination", destinationId);
-                const nullDestination = getItem("destination", "null_destination");
-                let view;
-                if (isDestinationFullScreen(destinationData)) {
-                    view = "full";
-                } else {
-                    view = "normal";
-                }
 
                 const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
                 const destinationEnWidth = destinationData.view?.[view]?.en?.width;
@@ -509,12 +500,6 @@ async function startVehicle() {
                 }
             }
 
-            if (destinationId == null) {
-                destinationScroll = false;
-                stopDestinationScroll("ja");
-                stopDestinationScroll("en");
-            }
-            } else {
             if (config.hasDestinationScroll) {
                 const destinationData =
                     destinationId != null
@@ -522,17 +507,12 @@ async function startVehicle() {
                         : null;
                 const nullDestination = getItem("destination", "null_destination");
 
-                // 行先なし（destinationId === null）の場合はスクロール対象にしない。
-                // 該当データが取得できない場合も、前回のスクロール状態を必ず解除する。
-                if (!destinationData || !destinationData.view || !nullDestination?.view) {
+                if (!destinationData?.view || !nullDestination?.view) {
                     destinationScroll = false;
                     stopDestinationScroll("ja");
                     stopDestinationScroll("en");
                 } else {
-                    const view = isDestinationFullScreen(destinationData)
-                        ? "full"
-                        : "normal";
-
+                    const view = isDestinationFullScreen(destinationData) ? "full" : "normal";
                     const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
                     const destinationEnWidth = destinationData.view?.[view]?.en?.width;
                     const nullDestinationJaWidth = nullDestination.view?.[view]?.ja?.width;
