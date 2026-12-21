@@ -470,24 +470,47 @@ async function startVehicle() {
 
         if (config.hasDestination) {
             const destinationCategory = getCategory("destination");
-            do {
-                if (config.destinationDistinction) {
-                    const randomIndexGroups = Math.floor(Math.random() * destinationCategory.groups.length);
-                    const groups = destinationCategory.groups[randomIndexGroups];
-                    const randomIndexItems = Math.floor(Math.random() * groups.items.length);
-                    destinationId = groups.items[randomIndexItems].id;
-                } else {
-                    const randomIndex = Math.floor(Math.random() * destinationCategory.items.length);
-                    destinationId = destinationCategory.items[randomIndex].id;
+
+            // 通常表示で日本語データが null の行先はランダム候補から除外する。
+            const eligibleGroups = destinationCategory.groups
+                .map(group => ({
+                    ...group,
+                    items: group.items.filter(item => item.view?.normal?.ja?.data != null)
+                }))
+                .filter(group => group.items.length > 0);
+            const eligibleItems = eligibleGroups.flatMap(group => group.items);
+
+            if (config.destinationDistinction) {
+                const randomIndexGroups = Math.floor(Math.random() * eligibleGroups.length);
+                const groups = eligibleGroups[randomIndexGroups];
+                const randomIndexItems = Math.floor(Math.random() * groups.items.length);
+                destinationId = groups.items[randomIndexItems].id;
+            } else {
+                const randomIndex = Math.floor(Math.random() * eligibleItems.length);
+                destinationId = eligibleItems[randomIndex].id;
+            }
+
+            // null_destination は、他に選択可能な行先がある場合は選ばない。
+            if (destinationId === "null_destination") {
+                const otherItems = eligibleItems.filter(item => item.id !== "null_destination");
+                if (otherItems.length > 0) {
+                    if (config.destinationDistinction) {
+                        const otherGroups = eligibleGroups
+                            .map(group => ({
+                                ...group,
+                                items: group.items.filter(item => item.id !== "null_destination")
+                            }))
+                            .filter(group => group.items.length > 0);
+                        const randomIndexGroups = Math.floor(Math.random() * otherGroups.length);
+                        const groups = otherGroups[randomIndexGroups];
+                        const randomIndexItems = Math.floor(Math.random() * groups.items.length);
+                        destinationId = groups.items[randomIndexItems].id;
+                    } else {
+                        const randomIndex = Math.floor(Math.random() * otherItems.length);
+                        destinationId = otherItems[randomIndex].id;
+                    }
                 }
-            } while (
-                destinationId === "null_destination" &&
-                (
-                    config.destinationDistinction
-                        ? destinationCategory.groups.some(group => group.items.some(item => item.id !== "null_destination"))
-                        : destinationCategory.items.some(item => item.id !== "null_destination")
-                )
-            );
+            }
 
             if (typeId != null) {
                 const type = getItem("type", typeId);
