@@ -88,7 +88,12 @@ function createTypeButtons() {
         destinationButtons.forEach(destinationBtn => {
             const destinationName = destinationBtn.textContent.trim();
             const isSpecialDestination =
-                destinationName === "札幌" || destinationName === "伊達紋別";
+                destinationName === "札幌" 
+                || destinationName === "伊達紋別" 
+                || destinationName === "熱郛" 
+                || destinationName === "ニセコ"
+                || destinationName === "幕別"
+                || destinationName === "厚内";
 
             destinationBtn.disabled = isSpecialDestination;
 
@@ -100,6 +105,19 @@ function createTypeButtons() {
                 );
             }
         });
+        const typeButtons = document.querySelectorAll("#typeButtons button");
+        typeButtons.forEach(typeBtn => {
+            const typeName = typeBtn.textContent.trim();
+            const specialType = label === "団体" || label === "臨時";
+            typeBtn.disabled = specialType;
+            if (specialType) {
+                setButtonDisabled(
+                    typeBtn,
+                    specialType,
+                    `「${typeName}」の表示データはありません。`
+                );
+            }
+        })
         render();
         startRenderLoop();
     });
@@ -364,6 +382,7 @@ function createTypeButtons() {
                     label === "回送" ||
                     label === "試運転" ||
                     label === "臨時" ||
+                    label === "団体" ||
                     label === "快速" ||
                     label === "JR";
                 const isShiosai =
@@ -374,8 +393,13 @@ function createTypeButtons() {
                     const isOfuna = destinationName === "横浜・大船";
                     const isOdawara = destinationName === "小田原";
                     const isNoDestination = destinationName === "行先なし";
-                    const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
-
+                    const isSpecialDestination = 
+                        destinationName === "札幌" 
+                        || destinationName === "伊達紋別" 
+                        || destinationName === "熱郛" 
+                        || destinationName === "ニセコ"
+                        || destinationName === "幕別"
+                        || destinationName === "厚内";
                     destinationBtn.disabled =
                         isSpecialDestination ||
                         (!isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai)));
@@ -1869,24 +1893,43 @@ function setupVehicleUI() {
         document.getElementById("animation").hidden = true;
     }
     const label = getName("type", typeId);
+    const typeButtons = document.querySelectorAll("#typeButtons button");
     const destinationButtons = document.querySelectorAll("#destinationButtons button");
     const carNumberButtons = document.querySelectorAll("#carNumberButtons button");
     const isSpecialType =
         label === "回送" ||
         label === "試運転" ||
         label === "臨時" ||
+        label === "団体" ||
         label === "快速" ||
         label === "JR";
     const isShiosai =
         label === "特急しおさい" ||
         label === "特急しおさい（総武本線経由）";
+    typeButtons.forEach(typeBtn => {
+        const typeName = typeBtn.textContent.trim();
+        const specialType = label === "団体" || label === "臨時";
+        typeBtn.disabled = specialType;
+        if (specialType) {
+            setButtonDisabled(
+                typeBtn,
+                specialType,
+                `「${typeName}」の表示データはありません。`
+            );
+        }
+    })
     destinationButtons.forEach(destinationBtn => {
         const destinationName = destinationBtn.textContent.trim();
         const isOfuna = destinationName === "横浜・大船";
         const isOdawara = destinationName === "小田原";
         const isNoDestination = destinationName === "行先なし";
-        const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
-
+        const isSpecialDestination = 
+            destinationName === "札幌"
+            || destinationName === "伊達紋別"
+            || destinationName === "熱郛" 
+            || destinationName === "ニセコ"
+            || destinationName === "幕別"
+            || destinationName === "厚内";
         destinationBtn.disabled =
             isSpecialDestination ||
             (!isNoDestination && (isSpecialType || ((isOfuna || isOdawara) && isShiosai)));
