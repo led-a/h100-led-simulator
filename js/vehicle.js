@@ -439,26 +439,6 @@ async function startVehicle() {
             }
 
 
-                const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
-                const destinationEnWidth = destinationData.view?.[view]?.en?.width;
-                const nullDestinationJaWidth = nullDestination.view?.[view]?.ja?.width;
-                const nullDestinationEnWidth = nullDestination.view?.[view]?.en?.width ?? nullDestination.view?.[view]?.ja?.width;
-
-                destinationScroll = destinationJaWidth !== nullDestinationJaWidth || destinationEnWidth !== nullDestinationEnWidth;
-
-                if (destinationJaWidth !== nullDestinationJaWidth) {
-                    startDestinationScroll("ja");
-                } else {
-                    stopDestinationScroll("ja");
-                }
-
-                if (destinationEnWidth !== nullDestinationEnWidth) {
-                    startDestinationScroll("en");
-                } else {
-                    stopDestinationScroll("en");
-                }
-            }
-
             const typeLabel = document.getElementById("type");
             if (typeId != null) {
                 const typeName = getName("type", typeId);
