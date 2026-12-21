@@ -538,6 +538,13 @@ async function startVehicle() {
                 }
             }
 
+            const destinationLabel = document.getElementById("destination");
+            if (destinationId != null) {
+                const destinationName = getName("destination", destinationId);
+                destinationLabel.textContent = "行先:" + destinationName;
+            } else {
+                destinationLabel.textContent = "行先:なし";
+            }
             if (config.hasTypeScroll && typeId != null) {
                 const typeData = getItem("type", typeId);
                 const nullType = getItem("type", "null_type");
@@ -568,13 +575,6 @@ async function startVehicle() {
                 }
             }
 
-            const destinationLabel = document.getElementById("destination");
-            if (destinationId != null) {
-                const destinationName = getName("destination", destinationId);
-                destinationLabel.textContent = "行先:" + destinationName;
-            } else {
-                destinationLabel.textContent = "行先:なし";
-            }
         }
 
         if (config.hasCarNumber) {
