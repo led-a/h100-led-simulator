@@ -108,7 +108,7 @@ function createTypeButtons() {
         const typeButtons = document.querySelectorAll("#typeButtons button");
         typeButtons.forEach(typeBtn => {
             const typeName = typeBtn.textContent.trim();
-            const specialType = label === "団体" || label === "臨時";
+            const specialType = typeName === "団体" || typeName === "臨時";
             typeBtn.disabled = specialType;
             if (specialType) {
                 setButtonDisabled(
@@ -1908,7 +1908,7 @@ function setupVehicleUI() {
         label === "特急しおさい（総武本線経由）";
     typeButtons.forEach(typeBtn => {
         const typeName = typeBtn.textContent.trim();
-        const specialType = label === "団体" || label === "臨時";
+        const specialType = typeName === "団体" || typeName === "臨時";
         typeBtn.disabled = specialType;
         if (specialType) {
             setButtonDisabled(

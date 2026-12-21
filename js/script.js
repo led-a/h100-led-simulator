@@ -1316,6 +1316,7 @@ function startNexAnimation() {
 }
 
 const destinationButtons = document.getElementById("destinationButtons");
+const typeButtons = document.getElementById("typeButtons");
 const carNumberButtons = document.getElementById("carNumberButtons");
 const cursorLabel = document.getElementById("cursorLabel");
 const cursorLabel2 = document.getElementById("cursorLabel2");
@@ -1354,6 +1355,16 @@ carNumberButtons.addEventListener("mousemove", (event) => {
     cursorLabel2.style.left = `${event.clientX + 12}px`;
     cursorLabel2.style.top = `${event.clientY - 30}px`;
 });
+typeButtons.addEventListener("mousemove", (event) => {
+    if (event.target.tagName !== "BUTTON" || !event.target.disabled) {
+        cursorLabel2.style.display = "none";
+        return;
+    }
+
+    cursorLabel2.style.display = "block";
+    cursorLabel2.style.left = `${event.clientX + 12}px`;
+    cursorLabel2.style.top = `${event.clientY - 30}px`;
+});
 
 function hideCursorLabels() {
     cursorLabel.style.display = "none";
@@ -1366,6 +1377,9 @@ document.addEventListener("pointerdown", hideCursorLabels, true);
 destinationButtons.addEventListener("mouseleave", () => {
     cursorLabel.style.display = "none";
     cursorLabel3.style.display = "none";
+});
+typeButtons.addEventListener("mouseleave", () => {
+    cursorLabel.style.display = "none";
 });
 carNumberButtons.addEventListener("mouseleave", () => {
     cursorLabel2.style.display = "none";
