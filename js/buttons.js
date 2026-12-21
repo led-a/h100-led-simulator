@@ -85,17 +85,21 @@ function createTypeButtons() {
             stopDestinationScroll("ja");
             stopDestinationScroll("en");
         }
-        const destinationBtn = document.querySelectorAll("#destinationButtons button");
-        const destinationName = destinationBtn.textContent.trim();
-        const isSpecialDestination = destinationName === "札幌" || destinationName === "伊達紋別";
-        destinationBtn.disabled = isSpecialDestination;
-        if (isSpecialDestination) {
-            setButtonDisabled(
-                destinationBtn,
-                isSpecialDestination,
-                `「${destinationName}」の表示データはありません。`
-            );
-        }
+        destinationButtons.forEach(destinationBtn => {
+            const destinationName = destinationBtn.textContent.trim();
+            const isSpecialDestination =
+                destinationName === "札幌" || destinationName === "伊達紋別";
+
+            destinationBtn.disabled = isSpecialDestination;
+
+            if (isSpecialDestination) {
+                setButtonDisabled(
+                    destinationBtn,
+                    true,
+                    `「${destinationName}」の表示データはありません。`
+                );
+            }
+        });
         render();
         startRenderLoop();
     });
