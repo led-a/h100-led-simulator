@@ -509,6 +509,12 @@ async function startVehicle() {
                 }
             }
 
+            if (destinationId == null) {
+                destinationScroll = false;
+                stopDestinationScroll("ja");
+                stopDestinationScroll("en");
+            }
+            } else {
             if (config.hasDestinationScroll) {
                 const destinationData = getItem("destination", destinationId);
                 const nullDestination = getItem("destination", "null_destination");
