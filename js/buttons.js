@@ -56,6 +56,37 @@ function createTypeButtons() {
                 previousDestinationId = null;
             }
         }
+        // 種別なしに戻した後も、現在の行先に応じて行先スクロールを再判定する。
+        if (config.hasDestinationScroll && destinationId != null) {
+            const destinationData = getItem("destination", destinationId);
+            const nullDestination = getItem("destination", "null_destination");
+            const view = isDestinationFullScreen(destinationData) ? "full" : "normal";
+            const destinationJaWidth = destinationData.view?.[view]?.ja?.width;
+            const destinationEnWidth = destinationData.view?.[view]?.en?.width;
+            const nullDestinationJaWidth = nullDestination.view?.[view]?.ja?.width;
+            const nullDestinationEnWidth =
+                nullDestination.view?.[view]?.en?.width ?? nullDestination.view?.[view]?.ja?.width;
+
+            destinationScroll =
+                destinationJaWidth !== nullDestinationJaWidth ||
+                destinationEnWidth !== nullDestinationEnWidth;
+
+            if (destinationJaWidth !== nullDestinationJaWidth) {
+                startDestinationScroll("ja");
+            } else {
+                stopDestinationScroll("ja");
+            }
+            if (destinationEnWidth !== nullDestinationEnWidth) {
+                startDestinationScroll("en");
+            } else {
+                stopDestinationScroll("en");
+            }
+        } else {
+            destinationScroll = false;
+            stopDestinationScroll("ja");
+            stopDestinationScroll("en");
+        }
+
         render();
         startRenderLoop();
     });
